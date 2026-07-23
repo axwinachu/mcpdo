@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: automated-todo
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/todo_db
+    username: root
+    password: 2465
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen2.5:3b
+    mcp:
+      server:
+        name: todo-mcp-server
+        version: 1.0.0
+        type: SYNC
+
+server:
+  port: 8080
